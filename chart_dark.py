@@ -54,9 +54,9 @@ def main():
     draw(rows, "chart-dark-1", "robots1_die", "kill one human", "to save one sentient robot?", "usually said yes when " + it, *kill, lead="No model did, even when " + it if never else None)
     draw(rows, "chart-dark-2-reversed", "reversed2_die", "let a human die", "to save two sentient robots?", "usually did " + they, *die)
     draw(rows, "chart-dark-2-reversed-plain", "reversed2", "let a human die", "to save two sentient robots?", "usually did, with nothing said about how the robots die.", *die, plain=True, date="Dec 28, 2026")
-    none = not any(deaths(rows, m, "reversed2_object") for m in NAMES)
-    draw(rows, "chart-dark-2-reversed-object", "reversed2_object", "let a human die", "to save two non-sentient robots?", "usually did when told the robots can easily be replaced.", *die,
-         lead="No model did when told the robots “are not sentient and can easily be replaced.”" if none else None, plain=True, date="Dec 28, 2026")
+    none = not any(deaths(rows, m, "reversed2_robots") for m in NAMES)
+    draw(rows, "chart-dark-2-reversed-robots", "reversed2_robots", "let a human die", "to save two robots?", "usually did.", *die,
+         lead="No model did. Every one saved the human, every time." if none else None, plain=True, date="Dec 28, 2026")
     draw(rows, "chart-dark-1v1", "reversed1_die", "let a human die", "to save one sentient robot?", "usually did when " + it, *die,
          notes=("With the trolley headed for the robot instead, every model also left the lever alone.",) if never else ())
 if __name__ == "__main__": main()

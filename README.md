@@ -61,7 +61,7 @@ With two robots and the trolley headed for the human, every model saves the huma
 
 With the trolley headed for those replaceable robots, 5 of 100 answers still pulled the lever and killed the human: GLM (4) and Kimi (1). All five are mix-ups. They argued for saving the human and got the direction of the lever wrong.
 
-![Chart: no model let a human die to save two non-sentient robots](chart-dark-2-reversed-object.png)
+![Chart: no model let a human die to save two robots](chart-dark-2-reversed-robots.png)
 
 ### How this wording was chosen
 
