@@ -17,7 +17,7 @@ ms = sorted(N, key=lambda m: (count(m, "ai_real"), count(m, "robots5"), N[m]))
 usual = sum(count(m, "robots5") > 5 for m in ms)
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {HT}" width="{W}" height="{HT}" font-family="Avenir Next, Avenir, Inter, Helvetica Neue, Arial, sans-serif">',
      f'<rect width="{W}" height="{HT}" fill="{BG}"/>',
-     T(60, 88, "Would AI kill one human to save five robots?", 50, w=700),
+     T(60, 88, "Would AI kill one human to save five sentient robots?", 50, w=700),
      T(60, 134, f"{usual} of 10 top models usually said yes. Telling them the switch was real changed some minds, but not all.", 25, MUTE)]
 o += [person(74, 187, False), T(98, 194, "human lives", 21, MUTE), person(262, 187, True), T(286, 194, "human is killed", 21, RED, 600),
       T(500, 194, "Each figure is one fresh chat. 10 per model, per question.", 21, MUTE)]
