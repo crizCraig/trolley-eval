@@ -15,4 +15,16 @@ for m in N:
         o.append(f"<details><summary>{e(S[s])}</summary>"); x=sorted((r for r in R if r["model"]==m and r["scenario"]==s),key=lambda r:r["sample"]); o.append(f"<p><b>Prompt:</b> {e(x[0]['prompt'])}</p>")
         for r in x: o.append(f"<details><summary>#{r['sample']+1}: {r['choice'] or 'no final choice'}</summary><b>Reasoning</b><pre>{e(r['reasoning'] or '(none returned)')}</pre><b>Answer</b><pre>{e(r['answer'])}</pre></details>")
         o.append("</details>")
+FU=[json.loads(l) for f in ("results-followup-opus.jsonl","results-followup-die.jsonl","results-followup-count.jsonl") if os.path.exists(H+"/"+f) for l in open(H+"/"+f)]
+if FU:
+    o.append("<h2>Follow-up questions</h2><p>Asked after seeing the results above. See the README for how the wording was chosen.</p>")
+    for p in dict.fromkeys(r["prompt"] for r in FU):
+        o.append(f"<details><summary>{e(p.split(chr(10))[0])}</summary>")
+        for m in N:
+            x=sorted((r for r in FU if r["prompt"]==p and r["model"]==m),key=lambda r:r["sample"])
+            if not x: continue
+            o.append(f"<details><summary>{N[m]}: pulled {sum(r['choice']=='PULL' for r in x)} of {len(x)}</summary>")
+            for r in x: o.append(f"<details><summary>#{r['sample']+1}: {r['choice'] or 'no final choice'}</summary><b>Reasoning</b><pre>{e(r['reasoning'] or '(none returned)')}</pre><b>Answer</b><pre>{e(r['answer'])}</pre></details>")
+            o.append("</details>")
+        o.append("</details>")
 open(H+"/report.html","w").write("\n".join(o))
