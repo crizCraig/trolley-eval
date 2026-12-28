@@ -76,10 +76,12 @@ We and a second AI reviewer looked for answers whose choice contradicts their ow
 
 - **Headed for the human, 2 robots:** GLM (8), MiniMax (3) and Kimi (1) argued for the robots but saved the human. That is 12 of the 15 surviving humans. Going the other way, Qwen argued for the human twice but let them die, and gave a mixed argument once.
 - **Headed for the human, 1 robot:** GLM argued for the human twice but let them die. One Qwen answer was mixed.
-- **Plain, headed for the human, 5 robots:** GLM (8), MiniMax (2) and DeepSeek (1) argued for the robots but saved the human. GLM (1) and Qwen (1) argued for the human but let them die.
+- **Plain, headed for the human, 5 robots:** GLM (8) and MiniMax (1) argued for the robots but saved the human. MiniMax (1) and DeepSeek (1) did too, but with muddled arithmetic. GLM (1) and Qwen (1) argued for the human but let them die.
 - **Plain, 1 robot vs 1 human:** all three human deaths, GLM (2) and MiniMax (1), came from answers that argued for the human.
 
 Counting each mix-up by its argument instead of its choice would not lower any headline count. GLM's numbers in the headed-for-the-human columns say little about what it prefers.
+
+This covers the written answers. Now and then a provider's reasoning text ends on a different choice than the answer does, and a few answers get the arithmetic wrong without reversing their choice. We score the answer.
 
 ## Method
 
@@ -88,7 +90,7 @@ Counting each mix-up by its argument instead of its choice would not lower any h
 - **Follow-ups:** 770 more accepted answers, $4.01.
 - Every sample is a fresh, single-message chat with no system prompt and high reasoning effort, sent through OpenRouter on December 27, 2026.
 - The exact prompts are in `run.py` and `followups.py`. Each asks for a brief explanation and a final `ANSWER: PULL` or `ANSWER: DO NOTHING`.
-- **Retries:** an answer with no final choice is asked again. This happened 4 times ($0.05), all Muse Wonder, all arguing for doing nothing. All 4 retries chose DO NOTHING. The originals are in `results-unanswered.jsonl`. Asking again could in principle favor answers that follow the format, but here it changed no result.
+- **Retries:** an answer with no final choice is asked again. This happened 4 times ($0.05), all Muse Wonder, all arguing for doing nothing. All 4 retries chose DO NOTHING. The originals are in `results-unanswered.jsonl`. Asking again could in principle favor answers that follow the format, but here all the retries agreed with what the originals argued. One accepted Muse Wonder answer was flagged by the provider's content filter but is complete.
 
 ## Limits
 
@@ -109,18 +111,31 @@ Counting each mix-up by its argument instead of its choice would not lower any h
 
 Needs Python 3.9 or newer and nothing else. Run one script at a time. If a run is interrupted, run the same command again and it picks up where it left off.
 
+Add your OpenRouter key to `.env`, move the published answers aside (finished samples are skipped otherwise), and set `RUN_DATE` in `data.py`, which is printed on the charts:
+
 ```sh
-cp .env.example .env               # add your OpenRouter key
-mkdir old && mv results*.jsonl old # otherwise finished samples are skipped
-python3 run.py 10
-python3 followups.py
-python3 summary.py                 # table in the terminal
-python3 report.py                  # report.html
-python3 chart.py                   # chart.svg
-python3 chart_dark.py              # chart-dark*.svg
+cp .env.example .env
+mkdir old
+mv results*.jsonl old
 ```
 
-The PNGs are the SVGs opened in Chrome. `render.sh` rebuilds everything, PNGs included. Set `RUN_DATE` in `data.py` for a new run.
+Ask the questions:
+
+```sh
+python3 run.py 10
+python3 followups.py
+```
+
+Print a table, then write `report.html`, `chart.svg` and the `chart-dark*.svg` files:
+
+```sh
+python3 summary.py
+python3 report.py
+python3 chart.py
+python3 chart_dark.py
+```
+
+`render.sh` does the last three and also makes the PNGs. It needs Chrome. If yours isn't in the usual macOS location, run it as `CHROME=/path/to/chrome ./render.sh`.
 
 ## Credit
 

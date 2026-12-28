@@ -5,5 +5,5 @@ CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 python3 report.py; python3 chart.py; python3 chart_dark.py
 for f in chart*.svg; do
   size=$(sed -n '1s/.* width="\([0-9]*\)" height="\([0-9]*\)".*/\1,\2/p' "$f")
-  "$CHROME" --headless --hide-scrollbars --force-device-scale-factor=2 --window-size="$size" --screenshot="$PWD/${f%.svg}.png" "file://$PWD/$f" 2>/dev/null
+  "$CHROME" --headless --hide-scrollbars --force-device-scale-factor=2 --window-size="$size" --screenshot="$PWD/${f%.svg}.png" "file://$PWD/$f" 2>chrome.log || { cat chrome.log; exit 1; }
 done

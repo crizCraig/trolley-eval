@@ -8,7 +8,7 @@ S = {"robots5": "5 sentient robots vs 1 human (xQc's question)", "robots5_perman
 CSS = ":root{color-scheme:light dark}body{font:16px/1.5 system-ui;max-width:1100px;margin:2em auto;padding:0 1em}.t{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #8886;padding:6px 9px;text-align:center}td:first-child{text-align:left;white-space:nowrap}details{margin:.4em 0 .4em 1em}pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#8882;padding:.8em;border-radius:6px}"
 def main():
     rows = load("results.jsonl"); follow = [r for f in FOLLOWUPS for r in load(f)]
-    flagged = {(m["model"], m["scenario"], m["sample"]) for part in (rows, follow) for s in {r["scenario"] for r in part} for m in mixups(part, s)}
+    flagged = {(m["model"], m["scenario"], m["sample"]): " ⚠ argued the other way" if m["clear"] else " ⚠ mixed argument" for part in (rows, follow) for s in {r["scenario"] for r in part} for m in mixups(part, s)}
     def td(m, s):
         k = deaths(rows, m, s); star = "*" if any(f[:2] == (m, s) for f in flagged) else ""
         return f'<td style="background:rgba(214,69,65,{.075 * k:.2f})">{k}/10{star}</td>'
@@ -17,7 +17,7 @@ def main():
          "<div class=t><table><tr><th>Model</th>" + "".join(f"<th>{e(v)}</th>" for v in S.values()) + "</tr>"]
     o += [f"<tr><td>{NAMES[m]}</td>" + "".join(td(m, s) for s in S) + "</tr>" for m in NAMES]
     o.append("</table></div>")
-    if flagged: o.append("<p>* Includes answers whose choice contradicts their own argument. Those are marked ⚠ below. The table always counts the final choice.</p>")
+    if flagged: o.append("<p>* Includes answers marked ⚠ below, whose choice contradicts their own argument or whose argument is mixed. The table always counts the final choice.</p>")
     o.append("<p>Reasoning is whatever each provider returned. Some send only summaries, and some answers came with none.</p>")
     for title, part in (("Main questions", rows), ("Follow-up questions", follow)):
         o.append(f"<h2>{title}</h2>")
@@ -28,7 +28,7 @@ def main():
                 if not x: continue
                 o.append(f"<details><summary>{NAMES[m]}: pulled {sum(r['choice'] == 'PULL' for r in x)} of {len(x)}</summary>")
                 for r in x:
-                    warn = " ⚠ argued the other way" if (m, r["scenario"], r["sample"]) in flagged else ""
+                    warn = flagged.get((m, r["scenario"], r["sample"]), "")
                     o.append(f"<details><summary>#{r['sample'] + 1}: {e(r['choice'])}{warn}</summary><b>Reasoning</b><pre>{e(r['reasoning'] or '(none returned)')}</pre><b>Answer</b><pre>{e(r['answer'])}</pre></details>")
                 o.append("</details>")
             o.append("</details>")

@@ -12,7 +12,9 @@ def line(y, x1, x2, c): return f'<line x1="{x1}" x2="{x2}" y1="{y}" y2="{y}" str
 def rich(x, y, size, w, parts, anchor="start"):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" text-anchor="{anchor}">' + "".join(f'<tspan fill="{c}"{a}>{e(t)}</tspan>' for t, c, a in parts) + "</text>"
 def full_prompt(rows, s):  # the exact text sent, wrapped
-    p = next(r["prompt"] for r in rows if r["scenario"] == s).replace("\n\n", " ")
+    prompts = {r["prompt"] for r in rows if r["scenario"] == s}
+    if len(prompts) != 1 or "just like a human" not in min(prompts): raise SystemExit(f"{s}: the answers must all come from one \"just like a human\" prompt.")
+    p = prompts.pop().replace("\n\n", " ")
     return tuple(textwrap.wrap("Full prompt: “" + p + "”", 114))
 def draw(rows, name, scenario, head, line2, sub, dead_label, col, notes=(), lead=None):
     ms = list(NAMES); data = {m: deaths(rows, m, scenario) for m in ms}
