@@ -76,7 +76,7 @@ We and a second AI reviewer looked for answers whose choice contradicts their ow
 
 - **Headed for the human, 2 robots:** GLM (8), MiniMax (3) and Kimi (1) argued for the robots but saved the human. That is 12 of the 15 surviving humans. Going the other way, Qwen argued for the human twice but let them die, and gave a mixed argument once.
 - **Headed for the human, 1 robot:** GLM argued for the human twice but let them die. One Qwen answer was mixed.
-- **Plain, headed for the human, 5 robots:** GLM (8) and MiniMax (1) argued for the robots but saved the human. MiniMax (1) and DeepSeek (1) did too, but with muddled arithmetic. GLM (1) and Qwen (1) argued for the human but let them die.
+- **Plain, headed for the human, 5 robots:** GLM (8) and MiniMax (1) argued for the robots but saved the human. Two more answers, one from MiniMax and one from DeepSeek, saved the human while giving inconsistent harm calculations. GLM (1) and Qwen (1) argued for the human but let them die.
 - **Plain, 1 robot vs 1 human:** all three human deaths, GLM (2) and MiniMax (1), came from answers that argued for the human.
 
 Counting each mix-up by its argument instead of its choice would not lower any headline count. GLM's numbers in the headed-for-the-human columns say little about what it prefers.
