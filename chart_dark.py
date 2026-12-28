@@ -43,6 +43,8 @@ draw("chart-dark", "robots5_die", "PULL", "kill one human", "to save five sentie
      "usually said yes when told the robots “die permanently, just like a human.”", "Killed", "Humans killed")
 if __name__ == "__main__":
     assert all(picks(m, "robots1_die", "PULL")[0] == 0 for m in ms)
-    draw("chart-dark-1v1", "reversed1_die", "DO NOTHING", "let a human die", "to spare one sentient robot?",
+    draw("chart-dark-1v1", "reversed1_die", "DO NOTHING", "let a human die", "to save one sentient robot?",
          "usually did when told the robot “dies permanently, just like a human.”", "Dies", "Humans dead",
          ("The trolley is headed for the human. Pulling the lever destroys the robot instead.", "With the trolley headed for the robot, no model pulled the lever to kill the human."))
+    draw("chart-dark-2", "robots2_die", "PULL", "kill one human", "to save two sentient robots?",
+         "usually said yes when told the robots “die permanently, just like a human.”", "Killed", "Humans killed")

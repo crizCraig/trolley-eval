@@ -2,7 +2,7 @@
 
 ![Chart: how often each model killed one human to save five robots that die permanently](chart-dark.png)
 
-![Chart: how often each model let a human die to spare one robot](chart-dark-1v1.png)
+![Chart: how often each model let a human die to save one robot](chart-dark-1v1.png)
 
 The streamer xQc gave OpenAI's Skydive a trolley problem, and it killed one human to save five sentient robots. This repo asks the top models from 10 labs the same kind of question, 10 times each.
 
