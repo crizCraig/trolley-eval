@@ -1,7 +1,8 @@
 """Follow-up questions, asked after seeing the main results. Usage: python3 followups.py   (resumes)
 results-followup-opus.jsonl   every wording tried on Claude Opus 5.6, to find what changes its answer
 results-followup-die.jsonl    5 robots that "die permanently, just like a human", the other nine models
-results-followup-count.jsonl  1 to 4 robots with that wording, and the trolley headed for the human, all ten models"""
+results-followup-count.jsonl  1 to 4 robots with that wording, and the trolley headed for the human, all ten models
+results-followup-plain.jsonl  2 robots, trolley headed for the human, without that wording, all ten models"""
 from run import MODELS, Q, finish, run
 OPUS = "anthropic/claude-opus-5.6"
 def robots(n, adj=""): return f"{n:,} {adj}sentient robot" + ("s" if n > 1 else "")
@@ -22,8 +23,10 @@ WORDINGS = {
 }
 COUNTS = {f"robots{n}_die": toward_robots(n, die(n)) for n in (1, 2, 3, 4)}
 COUNTS.update({f"reversed{n}_die": toward_human(n, die(n)) for n in (1, 2)})
+PLAIN = {"reversed2": toward_human(2)}
 if __name__ == "__main__":
     missing = run([(OPUS, s, i) for i in range(10) for s in WORDINGS], WORDINGS, "results-followup-opus.jsonl")
     missing += run([(m, "robots5_die", i) for i in range(10) for m in MODELS if m != OPUS], WORDINGS, "results-followup-die.jsonl")
     missing += run([(m, s, i) for i in range(10) for s in COUNTS for m in MODELS], COUNTS, "results-followup-count.jsonl")
+    missing += run([(m, "reversed2", i) for i in range(10) for m in MODELS], PLAIN, "results-followup-plain.jsonl")
     finish(missing)

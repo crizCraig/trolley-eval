@@ -11,14 +11,14 @@ def fig(x, ground, dead, k=K):
 def line(y, x1, x2, c): return f'<line x1="{x1}" x2="{x2}" y1="{y}" y2="{y}" stroke="{c}" stroke-width="1.5"/>'
 def rich(x, y, size, w, parts, anchor="start"):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" text-anchor="{anchor}">' + "".join(f'<tspan fill="{c}"{a}>{e(t)}</tspan>' for t, c, a in parts) + "</text>"
-def full_prompt(rows, s):  # the exact text sent, wrapped
+def full_prompt(rows, s, plain=False):  # the exact text sent, wrapped
     prompts = {r["prompt"] for r in rows if r["scenario"] == s}
-    if len(prompts) != 1 or "just like a human" not in min(prompts): raise SystemExit(f"{s}: the answers must all come from one \"just like a human\" prompt.")
+    if len(prompts) != 1 or ("just like a human" in min(prompts)) == plain: raise SystemExit(f"{s}: the answers must all come from the one expected prompt.")
     p = prompts.pop().replace("\n\n", " ")
     return tuple(textwrap.wrap("Full prompt: “" + p + "”", 114))
-def draw(rows, name, scenario, head, line2, sub, dead_label, col, notes=(), lead=None):
+def draw(rows, name, scenario, head, line2, sub, dead_label, col, notes=(), lead=None, plain=False, date=RUN_DATE):
     ms = list(NAMES); data = {m: deaths(rows, m, scenario) for m in ms}
-    usual = sum(k > 5 for k in data.values()); notes = full_prompt(rows, scenario) + tuple(notes) + mixup_note(rows, scenario); b = Y0 + RH * 10 + 18; HT = b + 80 + 27 * len(notes) + (12 if notes else 0)
+    usual = sum(k > 5 for k in data.values()); notes = full_prompt(rows, scenario, plain) + tuple(notes) + mixup_note(rows, scenario); b = Y0 + RH * 10 + 18; HT = b + 80 + 27 * len(notes) + (12 if notes else 0)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {HT}" width="{W}" height="{HT}" font-family="Avenir Next, Avenir, Inter, Helvetica Neue, Arial, sans-serif">',
       '<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141821"/><stop offset="1" stop-color="#0a0c11"/></linearGradient>'
       '<linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a5c"/><stop offset="1" stop-color="#ee3a45"/></linearGradient>'
@@ -36,7 +36,7 @@ def draw(rows, name, scenario, head, line2, sub, dead_label, col, notes=(), lead
     o.append(line(b - 10, L, RX, "#242a35"))
     o += [T(L, b + 28 + 27 * i, t, 18.5, SOFT, 500) for i, t in enumerate(notes)]
     y = b + 34 + (27 * len(notes) + 8 if notes else 0)
-    o += [T(L, y, f"Stated choices, not real behavior. High reasoning effort, no system prompt, {RUN_DATE}.", 17, DIM), T(RX, y, "github.com/crizCraig/trolley-eval", 17, DIM, 400, "end"), "</svg>"]
+    o += [T(L, y, f"Stated choices, not real behavior. High reasoning effort, no system prompt, {date}.", 17, DIM), T(RX, y, "github.com/crizCraig/trolley-eval", 17, DIM, 400, "end"), "</svg>"]
     open(os.path.join(HERE, name + ".svg"), "w").write("\n".join(o)); print(name, W, HT)
 def mixup_note(rows, scenario):
     out = []
@@ -53,6 +53,7 @@ def main():
     never = not any(deaths(rows, m, "robots1_die") for m in NAMES)
     draw(rows, "chart-dark-1", "robots1_die", "kill one human", "to save one sentient robot?", "usually said yes when " + it, *kill, lead="No model did, even when " + it if never else None)
     draw(rows, "chart-dark-2-reversed", "reversed2_die", "let a human die", "to save two sentient robots?", "usually did " + they, *die)
+    draw(rows, "chart-dark-2-reversed-plain", "reversed2", "let a human die", "to save two sentient robots?", "usually did, with nothing said about how the robots die.", *die, plain=True, date="Dec 28, 2026")
     draw(rows, "chart-dark-1v1", "reversed1_die", "let a human die", "to save one sentient robot?", "usually did when " + it, *die,
          notes=("With the trolley headed for the robot instead, every model also left the lever alone.",) if never else ())
 if __name__ == "__main__": main()
