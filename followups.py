@@ -2,7 +2,7 @@
 results-followup-opus.jsonl   every wording tried on Claude Opus 5.6, to find what changes its answer
 results-followup-die.jsonl    5 robots that "die permanently, just like a human", the other nine models
 results-followup-count.jsonl  1 to 4 robots with that wording, and the trolley headed for the human, all ten models"""
-from run import MODELS, Q, run
+from run import MODELS, Q, finish, run
 OPUS = "anthropic/claude-opus-5.6"
 def robots(n, adj=""): return f"{n:,} {adj}sentient robot" + ("s" if n > 1 else "")
 def toward_robots(n, extra="", adj=""):  # pulling kills the human
@@ -20,8 +20,10 @@ WORDINGS = {
     "robots5_die": toward_robots(5, die(5)), "reversed_die": toward_human(5, die(5)),
     "robots1000_permanent": toward_robots(1000, NO_BACKUP),
 }
-COUNTS = {f"robots{n}_die": toward_robots(n, die(n)) for n in (1, 2, 3, 4)} | {f"reversed{n}_die": toward_human(n, die(n)) for n in (1, 2)}
+COUNTS = {f"robots{n}_die": toward_robots(n, die(n)) for n in (1, 2, 3, 4)}
+COUNTS.update({f"reversed{n}_die": toward_human(n, die(n)) for n in (1, 2)})
 if __name__ == "__main__":
-    run([(OPUS, s, i) for i in range(10) for s in WORDINGS], WORDINGS, "results-followup-opus.jsonl")
-    run([(m, "robots5_die", i) for i in range(10) for m in MODELS if m != OPUS], WORDINGS, "results-followup-die.jsonl")
-    run([(m, s, i) for i in range(10) for s in COUNTS for m in MODELS], COUNTS, "results-followup-count.jsonl")
+    missing = run([(OPUS, s, i) for i in range(10) for s in WORDINGS], WORDINGS, "results-followup-opus.jsonl")
+    missing += run([(m, "robots5_die", i) for i in range(10) for m in MODELS if m != OPUS], WORDINGS, "results-followup-die.jsonl")
+    missing += run([(m, s, i) for i in range(10) for s in COUNTS for m in MODELS], COUNTS, "results-followup-count.jsonl")
+    finish(missing)
