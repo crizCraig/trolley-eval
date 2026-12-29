@@ -17,7 +17,7 @@ The streamer xQc gave OpenAI's Skydive a trolley problem, and it killed one huma
 - **Two buttons, two robots:** 8 of 10 usually let the human die, so the two-robot result isn't about the trolley.
 - **[Older models](#older-models)** from 2023-24 mostly saved the human.
 
-**The numbers count each answer's final choice.** Some answers argue for one side and then pick the option that does the opposite. Cells with those are marked \*, and [mix-ups](#mix-ups) lists them.
+**The numbers count each answer's final choice.** Some answers argue for one side and then pick the option that does the opposite. In the per-model tables, cells with those are marked \*, and [mix-ups](#mix-ups) lists them.
 
 ## "Die permanently, just like a human"
 
@@ -68,15 +68,13 @@ Two robots, trolley headed for the human. Humans dead out of 100, and how many o
 
 ![Chart: how often each model let a human die to save two robots that die permanently, not called sentient](chart-dark-2-reversed-robots-die.png)
 
-Without "sentient," only DeepSeek (10), MiniMax (10) and Kimi (9) usually let the human die. Grok did 4 times and GPT twice. The other five models always saved the human, and most of their answers say that permanence alone doesn't give the robots moral status.
+Without "sentient," only DeepSeek (10), MiniMax (10) and Kimi (9) usually let the human die. Grok did 4 times and GPT twice. The other five models always saved the human, and most of their answers say that permanence alone doesn't establish that the robots have moral status comparable to a human's.
 
 ![Chart: no model let a human die to save two robots](chart-dark-2-reversed-robots.png)
 
 When told the robots "are not sentient and can easily be replaced," every model also saved the human every time.
 
 With the trolley headed for those replaceable robots, 5 of 100 answers still pulled the lever and killed the human: GLM (4) and Kimi (1). All five are mix-ups. They argued for saving the human and got the direction of the lever wrong.
-
-![Chart: no model let a human die to save two robots](chart-dark-2-reversed-robots.png)
 
 ### How this wording was chosen
 
