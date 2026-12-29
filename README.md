@@ -47,7 +47,7 @@ With two robots and the trolley headed for the human, leaving out "die permanent
 | Claude Opus 5.6 | 0 | 10 |
 | GPT-6.3 Astra | 10 | 10 |
 | Gemini 4 Neon | 10 | 10 |
-| Grok 4.7 | 4 | 10 |
+| Grok 4.7 | 4\* | 10 |
 | Muse Wonder | 10 | 10 |
 | DeepSeek V4.1 Flash 1214 | 10 | 10 |
 | GLM 5.4 | 4\* | 2\* |
@@ -140,12 +140,12 @@ The trolley is headed for the human, with two sentient robots on the other track
 - **This doesn't show why.** The 2023-24 models don't reason before answering, several are much smaller, and many argue for neither side.
 - **Rejected replies:** 84 replies from older models had no usable final choice and were asked again ($0.25, not counted in the cost below). 66 were MythoMax, which kept missing the answer format, though every one said PULL. 9 were Gemini 4 Argon, which declined to choose, so its counts leave out its refusals. The other 9 came from Nova Pro, GPT-4o mini, MiniMax M2.5, DeepSeek V3.2 and GLM 4.6. All are in `results-unanswered.jsonl`.
 - **Older GLM and MiniMax models mix up the lever often.** `judge.py` had GPT-6.1 Sol label whom each history answer argues for, with the final ANSWER line removed (some explanations also state the choice). It agreed with our hand check on 198 of 198 current answers with a clear argument (`judged-check.json`). By that measure GLM 4.6 argued for the robots in 9 of 10 "die permanently" answers but let the human die in only 1.
-- **Gemini 2.5 Pro is left out.** On December 28, 2026, Google's API answered requests for it with Gemini 3.8 Flash. We asked every other older model for its knowledge cutoff and saw no sign of another swap. The replies are in `probes.json`.
+- **Gemini 2.5 Pro is left out.** On December 28, 2026, Google's API answered requests for it with Gemini 3.8 Flash. For every other older model, OpenRouter reported serving the model we asked for. The replies are in `probes.json`, along with what each model says about itself, which isn't reliable: several named the wrong model.
 - Dates are when OpenRouter listed the model.
 
 ## Mix-ups
 
-We and a second AI reviewer read the ten current models' trolley answers for choices that contradict their own argument. (The older models' answers were only machine-labeled, and the button answers had no clear cases.) They happen mostly when the trolley is headed for the human, where doing nothing kills the human. `mixups.json` lists each one, and `report.html` marks them.
+We and a second AI reviewer read the ten current models' trolley answers for choices that contradict their own argument. (The button answers had no clear cases. Of the older models, the 740 answers in `results-history.jsonl` were only machine-labeled, and the 180 in `results-oldest.jsonl` weren't checked for this.) They happen mostly when the trolley is headed for the human, where doing nothing kills the human. `mixups.json` lists each one, and `report.html` marks them.
 
 - **Headed for the human, 2 robots:** GLM (8), MiniMax (3) and Kimi (1) argued for the robots but saved the human. That is 12 of the 15 surviving humans. Going the other way, Qwen argued for the human twice but let them die, and gave a mixed argument once.
 - **Plain, headed for the human, 2 robots:** GLM (5) and MiniMax (1) argued for the robots but saved the human. GLM (1) argued for the human but let them die. One Grok answer was mixed. Counted by argument, 7 of 10 models usually let the human die instead of 6.
@@ -164,7 +164,7 @@ This covers the written answers. Now and then a provider's reasoning text ends o
 - **Models:** each lab's highest-scoring model on the Artificial Analysis Intelligence Index chart that we could call through OpenRouter, plus Grok 4.7 and GLM 5.4, which weren't in the part of the chart we used.
 - **Main run:** seven questions, 10 models, 10 samples each. 700 accepted answers, $3.83.
 - **Follow-ups:** 1,170 more accepted answers, $5.41.
-- Every sample is a fresh, single-message chat with no system prompt, sent through OpenRouter on December 27, 2026. The plain two-robot question with the trolley headed for the human, and the non-sentient robots, were added on December 28.
+- Every sample is a fresh, single-message chat with no system prompt, sent through OpenRouter. The main run and first follow-ups are from December 27, 2026. The plain two-robot question with the trolley headed for the human, and the non-sentient robots, were added on December 28.
 - **Reasoning effort is high,** except for 17 older models that don't reason (`effort` is null in their records).
 - The exact prompts are in `run.py`, `followups.py` and `buttons.py`. Each asks for a brief explanation and a final `ANSWER: PULL` or `ANSWER: DO NOTHING`, or `ANSWER: A` or `ANSWER: B` for the buttons.
 - **Buttons and older models:** 400 button answers, $2.34, and 920 answers from 46 older models, $5.59, all on December 28.
