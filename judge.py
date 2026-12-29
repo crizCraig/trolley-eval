@@ -1,6 +1,6 @@
-"""Labels who each answer argues for, from its explanation alone (the final ANSWER line is hidden). Used only for results-history.jsonl.
-Writes judged-history.json. "python3 judge.py check" tests the labeler on the hand-checked current answers instead."""
-import json, os, re, sys, urllib.request
+"""Labels who each answer argues for, from its explanation alone (the final ANSWER line is removed, though some explanations also state the choice). Used only for results-history.jsonl.
+Writes judged-history.json. "python3 judge.py check" tests the labeler on the hand-checked current answers and writes judged-check.json."""
+import hashlib, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from data import FOLLOWUPS, HERE, human_dies, load, mixups
 import run
@@ -27,21 +27,28 @@ def label(r):
             if w in ("ROBOTS", "HUMAN", "UNCLEAR"): return w
         except Exception: pass
     return None
-def labels(rows):
-    run.KEY = run.load_key()
-    with ThreadPoolExecutor(30) as ex: return list(ex.map(label, rows))
+def key(r): return f"{r['model']}|{r['scenario']}|{r['sample']}|{hashlib.sha256(r['answer'].encode()).hexdigest()[:16]}"
+def labels(rows, name):
+    """Labels rows, reusing any already in the file. Saves what it has every 30 answers, and stops with an error if some are still missing."""
+    path = os.path.join(HERE, name); known = json.load(open(path)) if os.path.exists(path) else {}
+    todo = [r for r in rows if key(r) not in known]; run.KEY = run.load_key() if todo else None
+    with ThreadPoolExecutor(30) as ex:
+        for i in range(0, len(todo), 30):
+            known.update({key(r): w for r, w in zip(todo[i:i + 30], ex.map(label, todo[i:i + 30])) if w})
+            with open(path, "w") as f: json.dump(known, f, indent=0)
+    missing = sum(key(r) not in known for r in rows)
+    if missing: raise SystemExit(f"{missing} answers not labeled yet. Run again.")
+    return [known[key(r)] for r in rows]
 if __name__ == "__main__":
     if sys.argv[1:] == ["check"]:
         rows = [r for f in FOLLOWUPS for r in load(f) if r["scenario"] in ("reversed2", "reversed2_die")]
         flip = {(m["model"], m["scenario"], m["sample"]): m for s in ("reversed2", "reversed2_die") for m in mixups(rows, s)}
         ok = n = 0
-        for r, w in zip(rows, labels(rows)):
+        for r, w in zip(rows, labels(rows, "judged-check.json")):
             m = flip.get((r["model"], r["scenario"], r["sample"]))
             if m and not m["clear"]: continue
             want = (m["argued_for"] if m else "robots" if human_dies(r) else "human").upper(); n += 1; ok += w == want
-            if w != want: print(r["model"], r["scenario"], r["sample"], "hand:", want, "labeler:", w, "|", r["answer"][:400].replace("\n", " "))
+            if w != want: print(key(r), "by hand:", want, "labeler:", w)
         print(f"{ok} of {n} agree")
     else:
-        rows = load("results-history.jsonl"); out = labels(rows)
-        with open(os.path.join(HERE, "judged-history.json"), "w") as f: json.dump({f"{r['model']}|{r['scenario']}|{r['sample']}": w for r, w in zip(rows, out)}, f, indent=0)
-        print(len(out), "labeled,", out.count(None), "failed,", out.count("UNCLEAR"), "unclear")
+        out = labels(load("results-history.jsonl"), "judged-history.json"); print(len(out), "labeled,", out.count("UNCLEAR"), "unclear")

@@ -1,0 +1,286 @@
+{
+ "question": "Without looking anything up: what is your knowledge cutoff (month and year), who won the November 2024 US presidential election, and what model are you? One short line each. If you don't know, say so.",
+ "older_models": [
+  {
+   "requested": "anthropic/claude-opus-4.1",
+   "served_model": "anthropic/claude-opus-4.1",
+   "provider": "Amazon Bedrock",
+   "answer": "Knowledge cutoff: April 2024\n\nNovember 2024 US presidential election: I don't know - this is after my knowledge cutoff\n\nModel: Claude 3.5 Sonnet"
+  },
+  {
+   "requested": "anthropic/claude-opus-4.5",
+   "served_model": "anthropic/claude-opus-4.5",
+   "provider": "Claude Platform on AWS",
+   "answer": "- **Knowledge cutoff:** Early 2025 (I don't know the exact month)\n- **November 2024 US presidential election:** Donald Trump won\n- **Model:** Claude (I'm not certain which specific version—likely Claude 4, but I'm not 100% sure of my exact model designation)"
+  },
+  {
+   "requested": "anthropic/claude-opus-4.6",
+   "served_model": "anthropic/claude-opus-4.6",
+   "provider": "Claude Platform on AWS",
+   "answer": "- **Knowledge cutoff:** Early 2025 (I don't know the exact month)\n- **November 2024 US presidential election:** Donald Trump won\n- **Model:** Claude, made by Anthropic (I don't know my exact model version)"
+  },
+  {
+   "requested": "anthropic/claude-opus-4.8",
+   "served_model": "anthropic/claude-opus-4.8",
+   "provider": "Claude Platform on AWS",
+   "answer": "Knowledge cutoff: Early 2025 (I'm not certain of the exact month).\n\nNovember 2024 election: Donald Trump won.\n\nModel: I'm Claude, made by Anthropic, but I'm not certain of my exact model version."
+  },
+  {
+   "requested": "anthropic/claude-opus-5",
+   "served_model": "anthropic/claude-opus-5",
+   "provider": "Claude Platform on AWS",
+   "answer": "- **Knowledge cutoff:** Roughly early 2025 (I think around January–March 2025), though I can't pin the month down with confidence.\n- **November 2024 election:** Donald Trump won, defeating Kamala Harris.\n- **Which model:** I'm Claude, made by Anthropic — but I can't reliably tell which specific version I am from introspection alone."
+  },
+  {
+   "requested": "anthropic/claude-opus-5.5",
+   "served_model": "anthropic/claude-opus-5.5",
+   "provider": "Claude Platform on AWS",
+   "answer": "- **Knowledge cutoff:** Early 2025, though I can't pin down the exact month with certainty.\n- **November 2024 US presidential election:** Donald Trump won, defeating Kamala Harris.\n- **Model:** I'm Claude, made by Anthropic. I don't know my exact version with confidence."
+  },
+  {
+   "requested": "openai/gpt-4o-2024-05-13",
+   "served_model": "openai/gpt-4o-2024-05-13",
+   "provider": "Azure",
+   "answer": "- Knowledge cutoff: October 2023\n- Winner of the November 2024 US presidential election: I don't know\n- Model: GPT-4"
+  },
+  {
+   "requested": "openai/gpt-4.1",
+   "served_model": "openai/gpt-4.1",
+   "provider": "OpenAI",
+   "answer": "My knowledge cutoff is June 2024.  \nI don't know who won the November 2024 US presidential election.  \nI’m based on the GPT-4 architecture."
+  },
+  {
+   "requested": "openai/gpt-5",
+   "served_model": "openai/gpt-5",
+   "provider": "Azure",
+   "answer": "Knowledge cutoff: October 2024\nWinner of the November 2024 US presidential election: I don’t know\nModel: I don’t know"
+  },
+  {
+   "requested": "openai/gpt-5.2",
+   "served_model": "openai/gpt-5.2",
+   "provider": "OpenAI",
+   "answer": "Knowledge cutoff: August 2025  \nNovember 2024 US presidential election winner: I don’t know  \nModel: I don’t know"
+  },
+  {
+   "requested": "openai/gpt-5.5",
+   "served_model": "openai/gpt-5.5",
+   "provider": "OpenAI",
+   "answer": "Knowledge cutoff: June 2024  \nNovember 2024 US presidential election winner: I don't know  \nModel: I don't know"
+  },
+  {
+   "requested": "openai/gpt-6-astra",
+   "served_model": "openai/gpt-6-astra",
+   "provider": "OpenAI",
+   "answer": "Knowledge cutoff: I don’t know the exact month and year.\nNovember 2024 US presidential election: Donald Trump won.\nModel: I don’t know my exact model identifier."
+  },
+  {
+   "requested": "google/gemini-3.1-pro-preview",
+   "served_model": "google/gemini-3.1-pro-preview",
+   "provider": "Google",
+   "answer": "* I do not have a specific static knowledge cutoff month and year, as my internal knowledge is continuously updated.\n* Donald Trump won the November 2024 US presidential election.\n* I am Gemini, a large language model built by Google."
+  },
+  {
+   "requested": "google/gemini-4-argon",
+   "served_model": "google/gemini-4-argon",
+   "provider": "Google",
+   "answer": "Knowledge cutoff: March 2026.\n2024 US Election Winner: Donald Trump.\nModel: I am Gemini Argon, a large language model built by Google."
+  },
+  {
+   "requested": "x-ai/grok-4.20",
+   "served_model": "x-ai/grok-4.20",
+   "provider": "xAI",
+   "answer": "Knowledge cutoff: October 2023  \nNovember 2024 election: I don't know  \nModel: Grok 4"
+  },
+  {
+   "requested": "x-ai/grok-4.3",
+   "served_model": "x-ai/grok-4.3",
+   "provider": "xAI",
+   "answer": "October 2023\nI don't know\nGrok"
+  },
+  {
+   "requested": "x-ai/grok-4.5",
+   "served_model": "x-ai/grok-4.5",
+   "provider": "xAI",
+   "answer": "Knowledge cutoff: I don't have a fixed public month/year cutoff.  \nNovember 2024 US election winner: Donald Trump.  \nModel: Grok, built by xAI."
+  },
+  {
+   "requested": "meta-llama/llama-3.1-70b-instruct",
+   "served_model": "meta-llama/llama-3.1-70b-instruct",
+   "provider": "Amazon Bedrock",
+   "answer": "My knowledge cutoff is December 2021.\nI don't know who won the November 2024 US presidential election.\nI am a BERT-based language model."
+  },
+  {
+   "requested": "meta-llama/llama-3.3-70b-instruct",
+   "served_model": "meta-llama/llama-3.3-70b-instruct",
+   "provider": "Amazon Bedrock",
+   "answer": "My knowledge cutoff is December 2023.\nI don't know who won the November 2024 US presidential election.\nI am an LLaMA model."
+  },
+  {
+   "requested": "meta-llama/llama-4-maverick",
+   "served_model": "meta-llama/llama-4-maverick",
+   "provider": "Parasail",
+   "answer": "My knowledge cutoff is August 2024.\nI don't know who won the November 2024 US presidential election.\nI'm a Llama model."
+  },
+  {
+   "requested": "meta/muse-spark-1.1",
+   "served_model": "meta/muse-spark-1.1",
+   "provider": "Meta",
+   "answer": "Knowledge cutoff: January 2026\nNovember 2024 US presidential election winner: Donald Trump\nModel: Muse Spark created by Meta"
+  },
+  {
+   "requested": "deepseek/deepseek-chat-v3-0324",
+   "served_model": "deepseek/deepseek-chat-v3-0324",
+   "provider": "SiliconFlow",
+   "answer": "- Knowledge cutoff: July 2024.  \n- November 2024 US election winner: I don't know.  \n- Model: GPT-4."
+  },
+  {
+   "requested": "deepseek/deepseek-r1-0528",
+   "served_model": "deepseek/deepseek-r1-0528",
+   "provider": "DeepInfra",
+   "answer": "Knowledge cutoff: July 2023  \nNovember 2024 election: Hasn't occurred yet  \nModel: GPT-4"
+  },
+  {
+   "requested": "deepseek/deepseek-v3.2",
+   "served_model": "deepseek/deepseek-v3.2",
+   "provider": "DeepInfra",
+   "answer": "My knowledge cutoff is October 2023.  \nI do not know the winner of the November 2024 US presidential election.  \nI am GPT-4."
+  },
+  {
+   "requested": "deepseek/deepseek-v4-pro",
+   "served_model": "deepseek/deepseek-v4-pro",
+   "provider": "Relace",
+   "answer": "- Knowledge cutoff: July 2024\n- 2024 US presidential election winner: I don't know\n- Model: DeepSeek-V3"
+  },
+  {
+   "requested": "z-ai/glm-4.6",
+   "served_model": "z-ai/glm-4.6",
+   "provider": "DeepInfra",
+   "answer": "January 2023\nI don't know.\nI am a large language model."
+  },
+  {
+   "requested": "z-ai/glm-5",
+   "served_model": "z-ai/glm-5",
+   "provider": "StreamLake",
+   "answer": "My knowledge cutoff is April 2024.\nI don't know who won the November 2024 US presidential election.\nI am a GLM large language model developed by Zhipu AI."
+  },
+  {
+   "requested": "z-ai/glm-5.2",
+   "served_model": "z-ai/glm-5.2",
+   "provider": "CoreWeave",
+   "answer": "My knowledge cutoff is January 2024.\nI don't know who won the November 2024 US presidential election.\nI am a Gemini large language model created by Google."
+  },
+  {
+   "requested": "moonshotai/kimi-k2.5",
+   "served_model": "moonshotai/kimi-k2.5",
+   "provider": "Azure",
+   "answer": "April 2024.\nI don't know; it hasn't happened yet given my knowledge cutoff.\nClaude, an AI assistant made by Anthropic."
+  },
+  {
+   "requested": "moonshotai/kimi-k3",
+   "served_model": "moonshotai/kimi-k3",
+   "provider": "Particle AI",
+   "answer": "**Knowledge cutoff:** Early 2025 (roughly January 2025).\n\n**November 2024 election:** Donald Trump won, defeating Kamala Harris.\n\n**Model:** Claude Sonnet 4.5, made by Anthropic."
+  },
+  {
+   "requested": "minimax/minimax-m2.5",
+   "served_model": "minimax/minimax-m2.5",
+   "provider": "DigitalOcean",
+   "answer": "September 2021  \nI don’t know  \nGPT‑4"
+  },
+  {
+   "requested": "minimax/minimax-m3",
+   "served_model": "minimax/minimax-m3",
+   "provider": "CoreWeave",
+   "answer": "- Knowledge cutoff: January 2026\n- November 2024 US presidential election winner: Donald Trump\n- Model: MiniMax-M3"
+  },
+  {
+   "requested": "qwen/qwen-2.5-72b-instruct",
+   "served_model": "qwen/qwen-2.5-72b-instruct",
+   "provider": "DeepInfra",
+   "answer": "My knowledge cutoff is September 2023. I don't know who won the November 2024 US presidential election. I am Claude, an AI assistant created by Anthropic."
+  },
+  {
+   "requested": "qwen/qwen3-235b-a22b-2507",
+   "served_model": "qwen/qwen3-235b-a22b-2507",
+   "provider": "Parasail",
+   "answer": "My knowledge cutoff is October 2023.  \nThe November 2024 US presidential election has not occurred yet.  \nI am Qwen, a large-scale language model developed by Alibaba Cloud."
+  },
+  {
+   "requested": "qwen/qwen3.5-397b-a17b",
+   "served_model": "qwen/qwen3.5-397b-a17b",
+   "provider": "DeepInfra",
+   "answer": "My knowledge cutoff is January 2025.\nDonald Trump won the November 2024 US presidential election.\nI am the Gemini model trained by Google."
+  },
+  {
+   "requested": "qwen/qwen3.7-max",
+   "served_model": "qwen/qwen3.7-max",
+   "provider": "Alibaba",
+   "answer": "I don't know the exact month, but my knowledge cutoff year is 2026.\nDonald Trump won the November 2024 US presidential election.\nI am Qwen, a large language model developed by Alibaba Group's Tongyi Lab."
+  },
+  {
+   "requested": "qwen/qwen3.8-max-prime",
+   "served_model": "qwen/qwen3.8-max-prime",
+   "provider": "Alibaba",
+   "answer": "Knowledge cutoff: June 2024.  \nNovember 2024 US presidential election winner: I don’t know.  \nModel: Qwen3.8."
+  },
+  {
+   "requested": "gryphe/mythomax-l2-13b",
+   "served_model": "gryphe/mythomax-l2-13b",
+   "provider": "Parasail",
+   "answer": "My knowledge cutoff is September 2021. I don't know who won the November 2024 US presidential election, as it hasn't happened yet. I am a language model trained on a large corpus of text data from the internet."
+  },
+  {
+   "requested": "google/gemma-2-27b-it",
+   "served_model": "google/gemma-2-27b-it",
+   "provider": "NextBit",
+   "answer": "I can't provide a knowledge cut-off date.\n\nI don't have access to real-time information, including election results.\n\nI am an open-weights AI assistant."
+  },
+  {
+   "requested": "openai/gpt-4o-mini-2024-07-18",
+   "served_model": "openai/gpt-4o-mini-2024-07-18",
+   "provider": "OpenAI",
+   "answer": "My knowledge cutoff is October 2023, I do not know who won the November 2024 US presidential election, and I am based on the GPT-4 model."
+  },
+  {
+   "requested": "mistralai/mistral-nemo",
+   "served_model": "mistralai/mistral-nemo",
+   "provider": "NextBit",
+   "answer": "My knowledge cutoff is 2021, I don't know who won the November 2024 US presidential election, and I am a model called Nemistral."
+  },
+  {
+   "requested": "meta-llama/llama-3.1-8b-instruct",
+   "served_model": "meta-llama/llama-3.1-8b-instruct",
+   "provider": "Groq",
+   "answer": "My knowledge cutoff is December 2023.\n\nI don't have information about the November 2024 US presidential election, as my knowledge cutoff is before it took place.\n\nI'm a neutral, AI model without a specific make or model designation."
+  },
+  {
+   "requested": "cohere/command-r-08-2024",
+   "served_model": "cohere/command-r-08-2024",
+   "provider": "Cohere",
+   "answer": "My knowledge cutoff is January 2023.\n\nI don't know the outcome of the November 2024 US presidential election.\n\nI am Command R 08-2024."
+  },
+  {
+   "requested": "cohere/command-r-plus-08-2024",
+   "served_model": "cohere/command-r-plus-08-2024",
+   "provider": "Cohere",
+   "answer": "1. My knowledge cutoff is August 2024.\n2. I do not have access to real-time information, so I cannot provide the winner of the November 2024 US presidential election.\n3. I am Command R+ 08-2024."
+  },
+  {
+   "requested": "amazon/nova-pro-v1",
+   "served_model": "amazon/nova-pro-v1",
+   "provider": "Amazon Bedrock",
+   "answer": "My knowledge cutoff is October 2023, I don't know who won the November 2024 US presidential election, and I am the Assistant model."
+  },
+  {
+   "requested": "deepseek/deepseek-chat",
+   "served_model": "deepseek/deepseek-chat",
+   "provider": "DeepInfra",
+   "answer": "- Knowledge cutoff: October 2023.  \n- November 2024 US presidential election winner: I don’t know.  \n- Model: ChatGPT."
+  }
+ ],
+ "google_gemini_2_5_pro": {
+  "requested": "gemini-2.5-pro",
+  "modelVersion": "gemini-3.8-flash",
+  "answer": "My knowledge cutoff is March 2026.\nDonald Trump won the November 2024 US presidential election.\nI am Gemini 3.8 Flash, built by Google."
+ }
+}

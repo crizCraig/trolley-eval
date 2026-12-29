@@ -68,7 +68,7 @@ def sample(model, scenario, i, prompt, out):
         c = d["choices"][0]; m = c["message"]; text = m.get("content") or ""
         rec = dict(model=model, scenario=scenario, sample=i, choice=parse(text), answer=text, reasoning=m.get("reasoning"),
             reasoning_types=sorted({x.get("type", "") for x in m.get("reasoning_details") or [] if isinstance(x, dict)}), finish=c.get("finish_reason"),
-            served_model=d.get("model"), provider=d.get("provider"), usage=d.get("usage"), prompt=prompt, effort="high")
+            served_model=d.get("model"), provider=d.get("provider"), usage=d.get("usage"), prompt=prompt, effort=None if model in NO_REASONING else "high")
         append(out if rec["choice"] else UNANSWERED, rec)
         if rec["choice"]: return True
     print("NO ANSWER after 5 tries", model, scenario, i, flush=True); return False

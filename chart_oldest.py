@@ -3,7 +3,7 @@ import os
 from chart import T
 from chart_dark import DIM, INK, RED, SOFT, line, rich
 from chart_history import MONTHS, NOW, shade
-from data import FOLLOWUPS, HERE, deaths, load
+from data import BOTH_DATES, FOLLOWUPS, HERE, deaths, load
 from history import OLDER
 from oldest import OLDEST
 def main():
@@ -26,7 +26,7 @@ def main():
         for x, k in zip(X, v): p = 100 * k / t; o += [f'<rect x="{x}" y="{yy}" width="{CW}" height="72" rx="12" fill="{shade(p / 10)}" stroke="{INK}" stroke-width="2"/>', T(x + CW / 2, yy + 47, f"{p:.0f}% die", 34, "#fff", 700, "middle")]
     o += [T(L, HT - 74, "Final choices. The older models don’t reason before answering and often argue for neither side. Today’s models use high reasoning effort.", 17, DIM),
           T(L, HT - 48, "Answers without a final choice were asked again. Dates are OpenRouter listings.", 17, DIM),
-          T(L, HT - 22, "Stated choices, not real behavior. No system prompt, Dec 27–28, 2026.", 17, DIM), T(W - L, HT - 22, "github.com/crizCraig/trolley-eval", 17, DIM, 400, "end"), "</svg>"]
+          T(L, HT - 22, f"Stated choices, not real behavior. No system prompt, {BOTH_DATES}.", 17, DIM), T(W - L, HT - 22, "github.com/crizCraig/trolley-eval", 17, DIM, 400, "end"), "</svg>"]
     with open(os.path.join(HERE, "chart-dark-oldest.svg"), "w") as f: f.write("\n".join(o))
     print(len(models), old, new)
 if __name__ == "__main__": main()

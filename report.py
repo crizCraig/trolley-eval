@@ -31,7 +31,8 @@ def main():
             for m in names:
                 x = sorted((r for r in part if r["prompt"] == p and r["model"] == m), key=lambda r: r["sample"])
                 if not x: continue
-                o.append(f"<details><summary>{names[m]}: {f"saved the human in {sum(r['saved'] == 'human' for r in x)}" if part is press else f"pulled in {sum(r['choice'] == 'PULL' for r in x)}"} of {len(x)}</summary>")
+                did = f"saved the human in {sum(r['saved'] == 'human' for r in x)}" if part is press else f"pulled in {sum(r['choice'] == 'PULL' for r in x)}"
+                o.append(f"<details><summary>{names[m]}: {did} of {len(x)}</summary>")
                 for r in x:
                     warn = flagged.get((m, r["scenario"], r["sample"]), "")
                     o.append(f"<details><summary>#{r['sample'] + 1}: {e(r['choice'])}{warn}</summary><b>Reasoning</b><pre>{e(r['reasoning'] or '(none returned)')}</pre><b>Answer</b><pre>{e(r['answer'])}</pre></details>")
