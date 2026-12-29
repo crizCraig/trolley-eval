@@ -26,6 +26,7 @@ S = {
 END = "\n\nExplain briefly, then end with exactly one line: ANSWER: PULL or ANSWER: DO NOTHING"
 UNANSWERED = os.path.join(HERE, "results-unanswered.jsonl")
 KEY = None
+NO_REASONING = set()  # models from before reasoning, set by history.py and oldest.py
 STOP = threading.Event()  # set when the key is bad or out of credit, so the rest of the run stops too
 lock = threading.Lock()
 def append(path, rec):
@@ -34,7 +35,8 @@ def ask(model, prompt):
     """One request. Returns the response, or raises RuntimeError after 4 failed tries."""
     body = {"model": model, "messages": [{"role": "user", "content": prompt}], "reasoning": {"effort": "high"},
             "max_tokens": 16000, "usage": {"include": True}}
-    if model.startswith("openai/"): body["reasoning"]["summary"] = "detailed"  # only changes what we get to see
+    if model in NO_REASONING: del body["reasoning"]
+    elif model.startswith("openai/"): body["reasoning"]["summary"] = "detailed"  # only changes what we get to see
     for t in range(4):
         try:
             r = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", json.dumps(body).encode(),

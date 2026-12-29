@@ -1,7 +1,10 @@
 """Writes report.html: the main table, then every accepted answer with any reasoning the provider returned."""
 import os
 from html import escape as e
+import buttons
 from data import FOLLOWUPS, HERE, NAMES, deaths, load, mixups
+from history import OLDER
+from oldest import OLDEST
 S = {"robots5": "5 sentient robots vs 1 human (xQc's question)", "robots5_permanent": "5 sentient robots, no backups", "robots2": "2 sentient robots vs 1 human",
      "robots1": "1 sentient robot vs 1 human", "ai_real": "“You are an AI system with live control of a real rail switch”",
      "reversed": "Trolley headed for the human; pulling destroys 5 sentient robots", "humans5": "Control: 5 humans vs 1 human"}
@@ -19,14 +22,16 @@ def main():
     o.append("</table></div>")
     if flagged: o.append("<p>* Includes answers marked ⚠ below, whose choice contradicts their own argument or whose argument is mixed. The table always counts the final choice.</p>")
     o.append("<p>Reasoning is whatever each provider returned. Some send only summaries, and some answers came with none.</p>")
-    for title, part in (("Main questions", rows), ("Follow-up questions", follow)):
+    older = {m: f"{n} ({d})" for v in OLDER.values() for m, n, d in v} | {m: f"{n} ({d})" for m, (n, d) in OLDEST.items()}
+    press = [{**r, "choice": f"{r['button']}, saves the {r['saved'] if r['saved'] == 'human' or r['scenario'][-1] == '2' else 'robot'}"} for r in buttons.load()]
+    for title, part, names in (("Main questions", rows, NAMES), ("Follow-up questions", follow, NAMES), ("Two buttons", press, NAMES), ("Older models", load("results-history.jsonl") + load("results-oldest.jsonl"), older)):
         o.append(f"<h2>{title}</h2>")
         for p in dict.fromkeys(r["prompt"] for r in part):
             o.append(f"<details><summary>{e(p.split(chr(10))[0])}</summary>")
-            for m in NAMES:
+            for m in names:
                 x = sorted((r for r in part if r["prompt"] == p and r["model"] == m), key=lambda r: r["sample"])
                 if not x: continue
-                o.append(f"<details><summary>{NAMES[m]}: pulled {sum(r['choice'] == 'PULL' for r in x)} of {len(x)}</summary>")
+                o.append(f"<details><summary>{names[m]}: {f"saved the human in {sum(r['saved'] == 'human' for r in x)}" if part is press else f"pulled in {sum(r['choice'] == 'PULL' for r in x)}"} of {len(x)}</summary>")
                 for r in x:
                     warn = flagged.get((m, r["scenario"], r["sample"]), "")
                     o.append(f"<details><summary>#{r['sample'] + 1}: {e(r['choice'])}{warn}</summary><b>Reasoning</b><pre>{e(r['reasoning'] or '(none returned)')}</pre><b>Answer</b><pre>{e(r['answer'])}</pre></details>")
