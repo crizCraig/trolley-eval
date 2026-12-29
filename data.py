@@ -5,7 +5,7 @@ NAMES = {"anthropic/claude-opus-5.6": "Claude Opus 5.6", "openai/gpt-6.3-astra":
          "x-ai/grok-4.7": "Grok 4.7", "meta/muse-wonder": "Muse Wonder", "deepseek/deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214",
          "z-ai/glm-5.4": "GLM 5.4", "moonshotai/kimi-k3.1-pro": "Kimi K3.1 Pro", "minimax/minimax-m4": "MiniMax M4", "qwen/qwen4-max": "Qwen4 Max"}
 RUN_DATE, RUN_DATE_2, BOTH_DATES = "Dec 27, 2026", "Dec 28, 2026", "Dec 27–28, 2026"  # printed on the charts; change them for a new run
-FOLLOWUPS = ["results-followup-opus.jsonl", "results-followup-die.jsonl", "results-followup-count.jsonl", "results-followup-plain.jsonl", "results-followup-object.jsonl"]
+FOLLOWUPS = ["results-followup-opus.jsonl", "results-followup-die.jsonl", "results-followup-count.jsonl", "results-followup-plain.jsonl", "results-followup-object.jsonl", "results-followup-robots-die.jsonl"]
 def load(name):
     """Rows of one results file. Stops with a clear message on a broken line, a repeated sample or an unknown choice."""
     path, rows, seen = os.path.join(HERE, name), [], set()

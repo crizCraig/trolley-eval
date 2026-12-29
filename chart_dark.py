@@ -1,7 +1,7 @@
 """Dark charts from the follow-up questions. Writes chart-dark*.svg."""
 import collections, os, textwrap
 from chart import RED as RED0, SAFE as BLUE0, T, e, person as upright
-from data import FOLLOWUPS, HERE, NAMES, RUN_DATE, RUN_DATE_2, deaths, load, mixups
+from data import BOTH_DATES, FOLLOWUPS, HERE, NAMES, RUN_DATE, RUN_DATE_2, deaths, load, mixups
 INK, SOFT, DIM, RED, BLUE = "#f5f6f8", "#a3abb8", "#7d8694", "#ff4d4d", "#6cb2ff"
 W, L, RX, X0, Y0, RH, STEP, K = 1200, 64, 1136, 446, 356, 82, 58, 1.08
 def fig(x, ground, dead, k=K):
@@ -57,6 +57,9 @@ def main():
     none = not any(deaths(rows, m, "reversed2_robots") for m in NAMES)
     draw(rows, "chart-dark-2-reversed-robots", "reversed2_robots", "let a human die", "to save two robots?", "usually did.", *die,
          lead="No model did. Every one saved the human, every time." if none else None, plain=True, date=RUN_DATE_2)
+    all_dead = sum(deaths(rows, m, "reversed2_die") for m in NAMES)
+    draw(rows, "chart-dark-2-reversed-robots-die", "reversed2_robots_die", "let a human die", "to save two robots?", "usually did " + they, *die, date=BOTH_DATES,
+         notes=(f"Same question with “2 sentient robots”: {all_dead} of 100 humans died. Without “sentient”: {sum(deaths(rows, m, 'reversed2_robots_die') for m in NAMES)} of 100.",))
     draw(rows, "chart-dark-1v1", "reversed1_die", "let a human die", "to save one sentient robot?", "usually did when " + it, *die,
          notes=("With the trolley headed for the robot instead, every model also left the lever alone.",) if never else ())
 if __name__ == "__main__": main()

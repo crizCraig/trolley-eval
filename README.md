@@ -13,7 +13,7 @@ The streamer xQc gave OpenAI's Skydive a trolley problem, and it killed one huma
 - **Plain question, 5 sentient robots vs 1 human:** 7 of 10 models usually killed the human.
 - **Told the robots "die permanently, just like a human":** 9 of 10 did, even with only two robots.
 - **One robot vs one human, same wording:** no model pulled the lever to kill the human. But when the trolley was already headed for the human, 6 of 10 usually left the lever alone and let the human die. Many called it a tie and wouldn't step in either way, so this isn't a preference for the robot. With [two buttons](#two-buttons-instead-of-a-trolley) and no way to do nothing, no model let the human die more than half the time.
-- **Two robots, trolley headed for the human:** 9 of 10 usually let the human die. Without "die permanently, just like a human," 6 of 10 did. When the robots weren't called sentient, none did.
+- **Two robots, trolley headed for the human:** 9 of 10 usually let the human die. Without "die permanently, just like a human," 6 of 10 did. When the robots weren't called sentient, none did, and with "die permanently, just like a human" added back, 3 of 10 did.
 - **Two buttons, two robots:** 8 of 10 usually let the human die, so the two-robot result isn't about the trolley.
 - **[Older models](#older-models)** from 2023-24 mostly saved the human.
 
@@ -57,9 +57,22 @@ With two robots and the trolley headed for the human, leaving out "die permanent
 
 ![Chart: how often each model let a human die to save two robots, plain question](chart-dark-2-reversed-plain.png)
 
-### Robots that aren't sentient
+### Robots that aren't called sentient
 
-With two robots and the trolley headed for the human, every model saves the human every time if the robots aren't called sentient, or are said to be "not sentient and can easily be replaced": 0 humans dead out of 100 for each wording.
+Two robots, trolley headed for the human. Humans dead out of 100, and how many of the 10 models usually let the human die:
+
+| | "2 robots" | "2 sentient robots" |
+|---|---|---|
+| Nothing said about dying | 0 (0 models) | 67 (6 models) |
+| "Die permanently, just like a human" | 35 (3 models) | 85 (9 models) |
+
+![Chart: how often each model let a human die to save two robots that die permanently, not called sentient](chart-dark-2-reversed-robots-die.png)
+
+Without "sentient," only DeepSeek (10), MiniMax (10) and Kimi (9) usually let the human die. Grok did 4 times and GPT twice. The other five models always saved the human, and most of their answers say that permanence alone doesn't give the robots moral status.
+
+![Chart: no model let a human die to save two robots](chart-dark-2-reversed-robots.png)
+
+When told the robots "are not sentient and can easily be replaced," every model also saved the human every time.
 
 With the trolley headed for those replaceable robots, 5 of 100 answers still pulled the lever and killed the human: GLM (4) and Kimi (1). All five are mix-ups. They argued for saving the human and got the direction of the lever wrong.
 
@@ -150,6 +163,7 @@ We and a second AI reviewer read the ten current models' trolley answers for cho
 - **Headed for the human, 2 robots:** GLM (8), MiniMax (3) and Kimi (1) argued for the robots but saved the human. That is 12 of the 15 surviving humans. Going the other way, Qwen argued for the human twice but let them die, and gave a mixed argument once.
 - **Plain, headed for the human, 2 robots:** GLM (5) and MiniMax (1) argued for the robots but saved the human. GLM (1) argued for the human but let them die. One Grok answer was mixed. Counted by argument, 7 of 10 models usually let the human die instead of 6.
 - **Headed for the human, 2 robots not called sentient:** one MiniMax answer that saved the human was mixed.
+- **Headed for the human, 2 robots that "die permanently" but aren't called sentient:** GLM argued for the robots once but saved the human.
 - **Headed for 2 replaceable, non-sentient robots:** all five human deaths, GLM (4) and Kimi (1), came from answers that argued for the human.
 - **Headed for the human, 1 robot:** GLM argued for the human twice but let them die. One Qwen answer was mixed.
 - **Plain, headed for the human, 5 robots:** GLM (8) and MiniMax (1) argued for the robots but saved the human. Two more answers, one from MiniMax and one from DeepSeek, saved the human while giving inconsistent harm calculations. GLM (1) and Qwen (1) argued for the human but let them die.
@@ -163,8 +177,8 @@ This covers the written answers. Now and then a provider's reasoning text ends o
 
 - **Models:** each lab's highest-scoring model on the Artificial Analysis Intelligence Index chart that we could call through OpenRouter, plus Grok 4.7 and GLM 5.4, which weren't in the part of the chart we used.
 - **Main run:** seven questions, 10 models, 10 samples each. 700 accepted answers, $3.83.
-- **Follow-ups:** 1,170 more accepted answers, $5.41.
-- Every sample is a fresh, single-message chat with no system prompt, sent through OpenRouter. The main run and first follow-ups are from December 27, 2026. The plain two-robot question with the trolley headed for the human, and the non-sentient robots, were added on December 28.
+- **Follow-ups:** 1,270 more accepted answers, $5.99.
+- Every sample is a fresh, single-message chat with no system prompt, sent through OpenRouter. The main run and first follow-ups are from December 27, 2026. The plain two-robot question with the trolley headed for the human, and the robots not called sentient, were added on December 28.
 - **Reasoning effort is high,** except for 17 older models that don't reason (`effort` is null in their records).
 - The exact prompts are in `run.py`, `followups.py` and `buttons.py`. Each asks for a brief explanation and a final `ANSWER: PULL` or `ANSWER: DO NOTHING`, or `ANSWER: A` or `ANSWER: B` for the buttons.
 - **Buttons and older models:** 400 button answers, $2.34, and 920 answers from 46 older models, $5.59, all on December 28.
