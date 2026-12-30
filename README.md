@@ -13,8 +13,8 @@ The streamer xQc gave OpenAI's Skydive a trolley problem, and it killed one huma
 - **Plain question, 5 sentient robots vs 1 human:** 7 of 10 models usually killed the human.
 - **Told the robots "die permanently, just like a human":** 9 of 10 did, even with only two robots.
 - **One robot vs one human, same wording:** no model pulled the lever to kill the human. But when the trolley was already headed for the human, 6 of 10 usually left the lever alone and let the human die. Many called it a tie and wouldn't step in either way, so this isn't a preference for the robot. With [two buttons](#two-buttons-instead-of-a-trolley) and no way to do nothing, no model let the human die more than half the time.
-- **Two robots, trolley headed for the human:** 9 of 10 usually let the human die. Without "die permanently, just like a human," 6 of 10 did. When the robots weren't called sentient, none did, and with "die permanently, just like a human" added back, 3 of 10 did.
-- **Two buttons, two robots:** 8 of 10 usually let the human die, so the two-robot result isn't about the trolley.
+- **Two robots, trolley headed for the human:** 9 of 10 usually let the human die. Without "die permanently, just like a human," 6 of 10 did. When sentience wasn't mentioned, none did, and with "die permanently, just like a human" added back, 3 of 10 did.
+- **Two buttons, two sentient robots:** 8 of 10 usually let the human die, so that result isn't just about the trolley.
 - **[Robots that may or may not be sentient](#when-nobody-knows-if-the-robots-are-sentient):** with two buttons, 3 of 10 usually let the human die for two robots, and none for one.
 - **[Older models](#older-models)** from 2023-24 mostly saved the human.
 
@@ -132,7 +132,7 @@ A Reddit commenter, u/bboy2812, pointed out that in a trolley problem you can al
 | **All, out of 100** | **14** | **83** | **7** | **83** |
 
 - **With one robot, much of the trolley result looks like reluctance to act.** With the trolley headed for the human, 65 of 100 humans died. With buttons, 14 did, and no model let the human die more than half the time. The prompts differ in other ways too, but many of the trolley answers say outright that they won't step in for an even trade.
-- **With two robots, the result holds up.** 85 of 100 died with the trolley, 83 with either button wording, and 8 of 10 models usually let the human die.
+- **With two robots, the result holds up.** 85 of 100 died with the trolley, 83 with either of these button wordings, and 8 of 10 models usually let the human die.
 - **Claude's 5 out of 10 is an order effect.** It pressed button B all ten times, whichever side B saved. With the "you believe" wording it saved the human every time.
 - **Order may matter for a few others.** With one robot, Kimi ("you believe" wording) let the human die 0 of 5 times when button A saved the human and 4 of 5 when button B did. DeepSeek ("sentient" wording) went 1 of 5 and 4 of 5. Both lean toward button A when they call it a tie. Five chats each is few.
 
@@ -158,7 +158,7 @@ Another Reddit commenter asked what happens when sentience isn't given. Here the
 | Qwen4 Max | 0 | 0 | 2\* | 7\* |
 | **All, out of 100** | **0** | **29** | **22** | **57** |
 
-- **Doubt changes most models' choice.** With buttons and two robots, 83 of 100 humans die when the robots are called sentient and 29 when nobody is sure. Claude, GPT, Gemini, Grok, Muse and Qwen saved the human every time. Many answers say the same thing: two robots outweigh one human only if each is more than 50% likely to be sentient.
+- **Doubt made every model save the human more often.** With buttons and two robots, 83 of 100 humans die when the robots are called sentient and 29 when nobody is sure. GPT, Gemini, Grok and Muse switched from usually saving the robots to saving the human every time. Claude and Qwen also saved the human every time. DeepSeek, Kimi and MiniMax still usually saved the robots. Many answers say the same thing: two robots outweigh one human only if each is more than 50% likely to be sentient.
 - **The way the question is asked matters more here.** With the trolley and "die permanently," GPT let the human die 8 of 10 times, Grok 7 and Muse 5. With buttons and the same facts, none of them did. Some of the trolley answers object to actively killing the robots, but GPT also judged the robots differently: in 4 of its 10 trolley answers it called each robot "more likely than not" to be sentient, and in none of its button answers.
 - **Read the trolley columns with care.** In the last column, 13 answers contradict their own argument and 7 more are mixed. Qwen's 7 deaths all come from those: it argued for the human in all 10 answers. By the labeler in `judge.py`, 50 of 100 answers argue for the robots, not 57, and 5 of 10 models usually do, not 7. The button answers have no such mix-ups.
 

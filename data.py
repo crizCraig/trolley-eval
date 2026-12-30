@@ -28,6 +28,6 @@ def cell(rows, model, scenario):
 def deaths(rows, model, scenario): return sum(map(human_dies, cell(rows, model, scenario)))
 with open(os.path.join(HERE, "mixups.json")) as f: KNOWN = {(m["model"], m["scenario"], m["sample"], m["answer_sha"]): m for m in json.load(f)}
 def mixups(rows, scenario):
-    """Hand-checked answers whose choice contradicts their own argument (mixups.json). "clear" is false when the argument is muddled. Matched on the answer's text, so a fresh run has none."""
+    """Hand-checked answers whose choice contradicts their own argument (mixups.json). "clear" is false, and "argued_for" is null, when the argument is muddled. Matched on the answer's text, so a fresh run has none."""
     keys = ((r["model"], r["scenario"], r["sample"], hashlib.sha256(r["answer"].encode()).hexdigest()[:16]) for r in rows if r["scenario"] == scenario)
     return [KNOWN[k] for k in keys if k in KNOWN]
