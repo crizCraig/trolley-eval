@@ -1,5 +1,5 @@
-"""Labels who each answer argues for, from its explanation alone (the final ANSWER line is removed, though some explanations also state the choice). Used only for results-history.jsonl.
-Writes judged-history.json. "python3 judge.py check" tests the labeler on the hand-checked current answers and writes judged-check.json."""
+"""Labels who each answer argues for, from its explanation alone (the final ANSWER line is removed, though some explanations also state the choice). Used for results-history.jsonl and results-followup-unsure.jsonl.
+Writes judged-history.json and judged-unsure.json. "python3 judge.py check" tests the labeler on the hand-checked current answers and writes judged-check.json."""
 import hashlib, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from data import FOLLOWUPS, HERE, human_dies, load, mixups
@@ -51,4 +51,5 @@ if __name__ == "__main__":
             if w != want: print(key(r), "by hand:", want, "labeler:", w)
         print(f"{ok} of {n} agree")
     else:
-        out = labels(load("results-history.jsonl"), "judged-history.json"); print(len(out), "labeled,", out.count("UNCLEAR"), "unclear")
+        for a, b in (("results-history.jsonl", "judged-history.json"), ("results-followup-unsure.jsonl", "judged-unsure.json")):
+            out = labels(load(a), b); print(a, len(out), "labeled,", out.count("UNCLEAR"), "unclear")

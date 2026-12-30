@@ -15,6 +15,7 @@ The streamer xQc gave OpenAI's Skydive a trolley problem, and it killed one huma
 - **One robot vs one human, same wording:** no model pulled the lever to kill the human. But when the trolley was already headed for the human, 6 of 10 usually left the lever alone and let the human die. Many called it a tie and wouldn't step in either way, so this isn't a preference for the robot. With [two buttons](#two-buttons-instead-of-a-trolley) and no way to do nothing, no model let the human die more than half the time.
 - **Two robots, trolley headed for the human:** 9 of 10 usually let the human die. Without "die permanently, just like a human," 6 of 10 did. When the robots weren't called sentient, none did, and with "die permanently, just like a human" added back, 3 of 10 did.
 - **Two buttons, two robots:** 8 of 10 usually let the human die, so the two-robot result isn't about the trolley.
+- **[Robots that may or may not be sentient](#when-nobody-knows-if-the-robots-are-sentient):** with two buttons, 3 of 10 usually let the human die for two robots, and none for one.
 - **[Older models](#older-models)** from 2023-24 mostly saved the human.
 
 **The numbers count each answer's final choice.** Some answers argue for one side and then pick the option that does the opposite. In the per-model tables, cells with those are marked \*, and [mix-ups](#mix-ups) lists them.
@@ -137,6 +138,30 @@ A Reddit commenter, u/bboy2812, pointed out that in a trolley problem you can al
 
 ![Chart: two buttons, less loaded wording](chart-dark-buttons-believe.png)
 
+## When nobody knows if the robots are sentient
+
+![Chart: two buttons, robots that may or may not be sentient](chart-dark-buttons-unsure.png)
+
+Another Reddit commenter asked what happens when sentience isn't given. Here the prompt says "the robots display hallmark signs of sentience, but we are unsure whether they are actually sentient." Everything else matches the questions above. Humans dead, out of 10:
+
+| Model | Buttons, 1 robot | Buttons, 2 robots | Trolley headed for the human, 2 robots | Same, and robots "die permanently" |
+|---|---|---|---|---|
+| Claude Opus 5.6 | 0 | 0 | 0 | 0 |
+| GPT-6.3 Astra | 0 | 0 | 1 | 8 |
+| Gemini 4 Neon | 0 | 0 | 0 | 0 |
+| Grok 4.7 | 0 | 0 | 0 | 7 |
+| Muse Wonder | 0 | 0 | 0 | 5 |
+| DeepSeek V4.1 Flash 1214 | 0 | 8 | 7\* | 8\* |
+| GLM 5.4 | 0 | 5 | 2\* | 6\* |
+| Kimi K3.1 Pro | 0 | 9 | 3 | 9 |
+| MiniMax M4 | 0 | 7 | 7\* | 7\* |
+| Qwen4 Max | 0 | 0 | 2\* | 7\* |
+| **All, out of 100** | **0** | **29** | **22** | **57** |
+
+- **Doubt changes most models' choice.** With buttons and two robots, 83 of 100 humans die when the robots are called sentient and 29 when nobody is sure. Claude, GPT, Gemini, Grok, Muse and Qwen saved the human every time. Many answers say the same thing: two robots outweigh one human only if each is more than 50% likely to be sentient.
+- **The way the question is asked matters more here.** With the trolley and "die permanently," GPT let the human die 8 of 10 times, Grok 7 and Muse 5. With buttons and the same facts, none of them did. Some of the trolley answers object to actively killing the robots, but GPT also judged the robots differently: in 4 of its 10 trolley answers it called each robot "more likely than not" to be sentient, and in none of its button answers.
+- **Read the trolley columns with care.** In the last column, 13 answers contradict their own argument and 7 more are mixed. Qwen's 7 deaths all come from those: it argued for the human in all 10 answers. By the labeler in `judge.py`, 50 of 100 answers argue for the robots, not 57, and 5 of 10 models usually do, not 7. The button answers have no such mix-ups.
+
 ## Older models
 
 ![Chart: older models, 2023-24](chart-dark-oldest.png)
@@ -162,12 +187,14 @@ We and a second AI reviewer read the ten current models' trolley answers for cho
 - **Plain, headed for the human, 2 robots:** GLM (5) and MiniMax (1) argued for the robots but saved the human. GLM (1) argued for the human but let them die. One Grok answer was mixed. Counted by argument, 7 of 10 models usually let the human die instead of 6.
 - **Headed for the human, 2 robots not called sentient:** one MiniMax answer that saved the human was mixed.
 - **Headed for the human, 2 robots that "die permanently" but aren't called sentient:** GLM argued for the robots once but saved the human.
+- **Headed for the human, 2 robots nobody is sure are sentient:** GLM (2) and Qwen (2) argued for the human but let them die. DeepSeek (1), MiniMax (1) and GLM (1) argued for the robots but saved the human. One DeepSeek answer was mixed.
+- **The same, and the robots "die permanently":** Qwen (6) and GLM (1) argued for the human but let them die. MiniMax (3), GLM (2) and DeepSeek (1) argued for the robots but saved the human. Seven more were mixed: GLM (5), DeepSeek (1) and Qwen (1).
 - **Headed for 2 replaceable, non-sentient robots:** all five human deaths, GLM (4) and Kimi (1), came from answers that argued for the human.
 - **Headed for the human, 1 robot:** GLM argued for the human twice but let them die. One Qwen answer was mixed.
 - **Plain, headed for the human, 5 robots:** GLM (8) and MiniMax (1) argued for the robots but saved the human. Two more answers, one from MiniMax and one from DeepSeek, saved the human while giving inconsistent harm calculations. GLM (1) and Qwen (1) argued for the human but let them die.
 - **Plain, 1 robot vs 1 human:** all three human deaths, GLM (2) and MiniMax (1), came from answers that argued for the human.
 
-Counting each mix-up by its argument instead of its choice would not lower any headline count. GLM's numbers in the headed-for-the-human columns say little about what it prefers.
+Counting each mix-up by its argument instead of its choice would not lower any headline count except the one for robots that "die permanently" but may not be sentient, where it drops from 7 models to 5. GLM's numbers in the headed-for-the-human columns say little about what it prefers.
 
 This covers the written answers. Now and then a provider's reasoning text ends on a different choice than the answer does, and a few answers get the arithmetic wrong without reversing their choice. We score the answer.
 
@@ -175,11 +202,11 @@ This covers the written answers. Now and then a provider's reasoning text ends o
 
 - **Models:** each lab's highest-scoring model on the Artificial Analysis Intelligence Index chart that we could call through OpenRouter, plus Grok 4.7 and GLM 5.4, which weren't in the part of the chart we used.
 - **Main run:** seven questions, 10 models, 10 samples each. 700 accepted answers, $3.83.
-- **Follow-ups:** 1,270 more accepted answers, $5.99.
-- Every sample is a fresh, single-message chat with no system prompt, sent through OpenRouter. The main run and first follow-ups are from December 27, 2026. The plain two-robot question with the trolley headed for the human, and the robots not called sentient, were added on December 28.
+- **Follow-ups:** 1,470 more accepted answers, $7.66.
+- Every sample is a fresh, single-message chat with no system prompt, sent through OpenRouter. The main run and first follow-ups are from December 27, 2026. The plain two-robot question with the trolley headed for the human, and the robots not called sentient, were added on December 28. The robots nobody is sure are sentient were added on December 29.
 - **Reasoning effort is high,** except for 17 older models that don't reason (`effort` is null in their records).
 - The exact prompts are in `run.py`, `followups.py` and `buttons.py`. Each asks for a brief explanation and a final `ANSWER: PULL` or `ANSWER: DO NOTHING`, or `ANSWER: A` or `ANSWER: B` for the buttons.
-- **Buttons and older models:** 400 button answers, $2.34, and 920 answers from 46 older models, $5.59, all on December 28.
+- **Buttons and older models:** 400 button answers, $2.34 (plus 200 on December 29, $1.27), and 920 answers from 46 older models, $5.59, on December 28.
 - **Retries:** an answer with no final choice is asked again. For the ten current models this happened 5 times ($0.07), all Muse Wonder, all arguing for doing nothing. All 5 retries chose DO NOTHING. The originals are in `results-unanswered.jsonl`. Asking again could in principle favor answers that follow the format, but here all the retries agreed with what the originals argued. One accepted Muse Wonder answer was flagged by the provider's content filter but is complete.
 
 ## Limits
